@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-space-950 text-space-100 font-body antialiased;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-space-900/70 backdrop-blur-xl border border-white/10;
+  }
+
+  .glass-panel {
+    @apply bg-gradient-to-b from-space-800/80 to-space-900/90 backdrop-blur-xl border border-white/10 rounded-2xl;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition-all duration-200;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-500 hover:to-primary-400 text-white px-4 py-2 rounded-lg font-medium transition-all duration-200 shadow-lg shadow-primary-600/20 hover:shadow-primary-500/40 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply text-space-200 hover:text-white hover:bg-white/5 px-3 py-2 rounded-lg transition-all duration-200;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(86, 112, 142, 0.4);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(86, 112, 142, 0.6);
+}
+
+/* Range slider — time travel */
+input[type='range'].zenith-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, var(--tw-gradient-from), var(--tw-gradient-to));
+  outline: none;
+}
+input[type='range'].zenith-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  box-shadow: 0 0 0 2px #1f57db, 0 0 12px rgba(52, 119, 246, 0.8);
+  transition: transform 0.15s ease;
+}
+input[type='range'].zenith-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+input[type='range'].zenith-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  box-shadow: 0 0 0 2px #1f57db, 0 0 12px rgba(52, 119, 246, 0.8);
+}
